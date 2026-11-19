@@ -1,0 +1,99 @@
+================================================================================
+QUANTITATIVE RISK MANAGEMENT ENGINE — COMPREHENSIVE RISK REPORT
+XAUUSD Quantitative Trading Research & Risk Management System
+================================================================================
+Data Source:                /Users/huzal/Downloads/project trading/data/raw/backtesting-analytics (2).csv
+Contract Specification:     XAUUSD (Size multiplier = 1.0 USD/point)
+Total Trades Analyzed:      171
+Initial Capital:            $10,000.00
+Final Realized Capital:     $29,167.28
+
+--------------------------------------------------------------------------------
+SECTION A: TRADE RISK ANALYSIS
+--------------------------------------------------------------------------------
+1. Planned Initial Risk Exposure:
+   - Average Risk per Trade:     $25.21 USD
+   - Median Risk per Trade:      $25.02 USD
+   - Standard Deviation of Risk: $2.90 USD
+   - Minimum Risk Exposure:      $21.60 USD
+   - Maximum Risk Exposure:      $62.69 USD (Trade ID: 291848346)
+
+2. Risk as Percentage of Capital:
+   - Relative to Initial Capital ($10,000):   0.252% (Nominal fixed sizing)
+   - Relative to Dynamic Balance at Entry:    Mean: 0.122% (Min: 0.085%, Max: 0.288%)
+     * Observation: Because the trader used ~$25 fixed risk, dynamic risk % decayed
+       from 0.25% down to 0.086% as equity compounded to $29,167.
+
+3. Winning vs Losing Trades Risk Comparison:
+   - Winning Trades Initial Risk Mean: $25.00 (Std: $0.17)
+   - Losing Trades Initial Risk Mean:  $25.26 (Std: $3.24)
+   - Risk Parity Ratio (Win / Loss):   0.9897 (Strict parity maintained)
+
+4. Stop-Loss Execution Integrity (137 Losses):
+   - Exact Stop-Loss Fills:            134 (97.8%)
+   - Early Exits (Loss < Planned SL):  1 (Saved capital before full SL)
+   - Slippage / Gaps (Loss > Planned): 2 (Largest realized loss: $-44.55 on ID 291851556)
+
+--------------------------------------------------------------------------------
+SECTION B: ACCOUNT RISK & DRAWDOWN ANALYSIS
+--------------------------------------------------------------------------------
+1. Peak-to-Trough Drawdown:
+   - Maximum Drawdown ($):             $971.42
+   - Maximum Drawdown (%):             4.45%
+   - Peak Equity at Max DD:            $21,810.87
+   - Trough Equity at Max DD:          $20,839.45
+   - Recovery Factor:                  19.73 (Net Profit / Max DD)
+
+2. Streak Analysis:
+   - Maximum Consecutive Losses:       35 trades
+   - Maximum Consecutive Wins:         6 trades
+   - Average Consecutive Losses:       8.06 trades
+   - Average Consecutive Wins:         2.29 trades
+   - Total Loss Streak Clusters:       17
+   - Total Win Streak Clusters:        14
+
+3. Risk of Ruin (RoR) Estimation:
+   - Units of Risk to Total Ruin:      396.7 R (at ~$25/trade)
+   - Theoretical Probability of Ruin:  0.000000%
+   - Probability of 50% Drawdown:      0.000000%
+   - Probability of 20% Drawdown:      0.000000%
+   * Note on Assumptions: Calculated via Balsara / Kaufman asymmetric gambler's ruin model.
+     Requires stationary expectancy (+4.44R/trade) and i.i.d. trade distributions.
+
+--------------------------------------------------------------------------------
+SECTION C: POSITION SIZING SPECIFICATIONS & SAMPLE CALCULATIONS
+--------------------------------------------------------------------------------
+1. Contract Specifications Configured:
+   - Symbol:                           XAUUSD
+   - Units per 'amount' point:         1.0 USD
+   - Minimum Size / Step:              1.0 / 1.0
+
+2. Sizing Demonstrations (Gold Price = $4,600.00, Stop Loss = $4,595.00, SL Distance = $5.00):
+   a) Fixed $25 Risk:                  Position: 5 units | Risk: $25.00 (0.25%)
+   b) 0.50% Account Risk ($50):        Position: 10 units | Risk: $50.00 (0.50%)
+   c) 1.00% Account Risk ($100):       Position: 20 units | Risk: $100.00 (1.00%)
+
+--------------------------------------------------------------------------------
+SECTION D: RISK SIMULATION (HYPOTHETICAL COMPOUNDING SCENARIOS)
+--------------------------------------------------------------------------------
+Comparative Analysis of Compounding Fractional Risk Models vs Historical Baseline:
+
+Scenario                   | Final Equity    | Net Return   | Max DD ($)      | Max DD (%)
+--------------------------------------------------------------------------------------
+Historical Actual (~$25)   | $29,167.28      | +191.67    % | $971.42         | 4.45     %
+Compounding 0.25% Risk     | $60,572.98      | +505.73    % | $2,746.67       | 9.13     %
+Compounding 0.50% Risk     | $300,064.13     | +2900.64   % | $13,833.24      | 17.44    %
+Compounding 1.00% Risk     | $4,647,291.76   | +46372.92  % | $389,109.33     | 31.91    %
+Compounding 2.00% Risk     | $314,764,204.00 | +3147542.04% | $55,217,821.58  | 53.83    %
+--------------------------------------------------------------------------------------
+
+KEY RISK MANAGEMENT TAKEAWAYS:
+1. The 35 Consecutive Losses Phenomenon:
+   - Because this strategy has an 18.7% win rate, long drawdown streaks (up to 35 consecutive losses)
+     are normal and expected.
+   - Sizing at 1.00% compounding risk results in a 31.91% peak-to-trough drawdown.
+   - Sizing at 2.00% compounding risk results in an intolerable 53.83% drawdown.
+   - The historical fixed ~0.25% ($25) risk was optimal: it achieved +191.67% return with only 4.45% max DD.
+================================================================================
+END OF RISK MANAGEMENT REPORT
+================================================================================

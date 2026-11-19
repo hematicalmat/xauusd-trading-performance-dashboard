@@ -1,0 +1,178 @@
+================================================================================
+QUANTITATIVE TRADING RESEARCH & RISK MANAGEMENT SYSTEM
+STAGE 1: RAW DATA INSPECTION REPORT
+================================================================================
+Target File: backtesting-analytics (2).csv
+Full Path:   /Users/huzal/Downloads/project trading/data/raw/backtesting-analytics (2).csv
+
+[Requirement 1] Successfully loaded CSV into Pandas DataFrame.
+
+--------------------------------------------------------------------------------
+[Requirement 2] Column Names (22 total columns):
+--------------------------------------------------------------------------------
+   1. id
+   2. dateStart
+   3. dateEnd
+   4. pair
+   5. uPnL
+   6. rPnL
+   7. side
+   8. entryPrice
+   9. initialSL
+  10. maxTP
+  11. idealTP
+  12. amount
+  13. amountClosed
+  14. status
+  15. day
+  16. tags
+  17. avgClosePrice
+  18. avgRiskReward
+  19. maxRiskReward
+  20. exchangeRate
+  21. initialBalance
+  22. currentRealizedBalance
+
+--------------------------------------------------------------------------------
+[Requirement 3] First 10 Rows:
+--------------------------------------------------------------------------------
+          id            dateStart              dateEnd    pair     uPnL     rPnL  side  entryPrice  initialSL     maxTP   idealTP  amount  amountClosed  status  day  tags  avgClosePrice  avgRiskReward  maxRiskReward  exchangeRate  initialBalance  currentRealizedBalance
+0  291838305  2026/05/01 13:19:00  2026/05/01 13:20:00  XAUUSD     0.00   -24.77   buy    4590.656   4590.093       NaN  4591.385      44            44  closed    5   NaN       4590.093          -1.00           0.00             1           10000                 9975.23
+1  291838306  2026/05/01 13:19:00  2026/05/01 13:27:00  XAUUSD     0.00   -25.21   buy    4590.073   4589.525       NaN  4593.075      46            46  closed    5   NaN       4589.525          -1.00           0.00             1           10000                 9950.02
+2  291838310  2026/05/01 13:27:00  2026/05/01 13:28:00  XAUUSD     0.00   -25.15   buy    4589.530   4588.995       NaN  4590.895      47            47  closed    5   NaN       4588.995          -1.00           0.00             1           10000                 9924.87
+3  291838637  2026/05/01 13:30:00  2026/05/01 13:40:00  XAUUSD  1054.96  1054.96   buy    4589.086   4588.657  4607.275  4591.105      58            58  closed    5   NaN       4607.275          42.40          42.40             1           10000                10979.83
+4  291838638  2026/05/01 13:30:00  2026/05/01 13:40:00  XAUUSD     0.00  1210.17   buy    4588.657   4588.272  4607.275  4591.105      65            65  closed    5   NaN       4607.275          48.36          48.36             1           10000                12190.00
+5  291838639  2026/05/01 13:30:00  2026/05/01 13:40:00  XAUUSD     0.00  1046.10   buy    4588.255   4587.798  4607.275  4591.105      55            55  closed    5   NaN       4607.275          41.62          41.62             1           10000                13236.10
+6  291838640  2026/05/01 13:30:00  2026/05/01 13:40:00  XAUUSD     0.00  1090.66   buy    4587.799   4587.349  4607.275  4591.105      56            56  closed    5   NaN       4607.275          43.28          43.28             1           10000                14326.76
+7  291838641  2026/05/01 13:30:00  2026/05/01 13:40:00  XAUUSD     0.00  1077.08   buy    4587.329   4586.867  4607.275  4591.105      54            54  closed    5   NaN       4607.275          43.17          43.17             1           10000                15403.84
+8  291838642  2026/05/01 13:30:00  2026/05/01 13:40:00  XAUUSD     0.00  1465.44   buy    4586.635   4586.284  4607.275  4660.065      71            71  closed    5   NaN       4607.275          58.80          58.80             1           10000                16869.28
+9  291838993  2026/05/01 13:41:00  2026/05/01 13:44:00  XAUUSD     0.00   -25.25  sell    4607.085   4607.850       NaN  4604.785      33            33  closed    5   NaN       4607.850          -1.00           0.00             1           10000                16844.03
+
+--------------------------------------------------------------------------------
+[Requirement 4] Total Number of Records:
+--------------------------------------------------------------------------------
+  Total Rows (Records): 171
+  Total Columns:        22
+  DataFrame Shape:      (171, 22)
+
+--------------------------------------------------------------------------------
+[Requirement 5] Data Types per Column:
+--------------------------------------------------------------------------------
+                Column Data Type
+                    id     int64
+             dateStart    object
+               dateEnd    object
+                  pair    object
+                  uPnL   float64
+                  rPnL   float64
+                  side    object
+            entryPrice   float64
+             initialSL   float64
+                 maxTP   float64
+               idealTP   float64
+                amount     int64
+          amountClosed     int64
+                status    object
+                   day     int64
+                  tags   float64
+         avgClosePrice   float64
+         avgRiskReward   float64
+         maxRiskReward   float64
+          exchangeRate     int64
+        initialBalance     int64
+currentRealizedBalance   float64
+
+--------------------------------------------------------------------------------
+[Requirement 6] Missing Values per Column:
+--------------------------------------------------------------------------------
+                Column  Missing Count  Missing Percentage (%)
+                    id              0                    0.00
+             dateStart              0                    0.00
+               dateEnd              0                    0.00
+                  pair              0                    0.00
+                  uPnL              0                    0.00
+                  rPnL              0                    0.00
+                  side              0                    0.00
+            entryPrice              0                    0.00
+             initialSL              0                    0.00
+                 maxTP            139                   81.29
+               idealTP              0                    0.00
+                amount              0                    0.00
+          amountClosed              0                    0.00
+                status              0                    0.00
+                   day              0                    0.00
+                  tags            171                  100.00
+         avgClosePrice              0                    0.00
+         avgRiskReward              0                    0.00
+         maxRiskReward              0                    0.00
+          exchangeRate              0                    0.00
+        initialBalance              0                    0.00
+currentRealizedBalance              0                    0.00
+
+--------------------------------------------------------------------------------
+[Requirement 7] Duplicate Trade IDs:
+--------------------------------------------------------------------------------
+  Total Unique IDs:     171
+  Duplicate ID Count:   0
+  Result: No duplicate trade IDs found. Every ID is unique.
+
+--------------------------------------------------------------------------------
+[Requirement 8] Unique Trading Pairs:
+--------------------------------------------------------------------------------
+  Unique Trading Pairs Count: 1
+  Trading Pairs:              ['XAUUSD']
+  Distribution:
+    - XAUUSD: 171 trades (100.00%)
+
+--------------------------------------------------------------------------------
+[Requirement 9] Unique Trade Statuses and Buy/Sell Distribution:
+--------------------------------------------------------------------------------
+  Unique Statuses: ['closed']
+  Status Distribution:
+    - closed: 171 (100.00%)
+
+  Unique Trade Sides: ['buy', 'sell']
+  Buy/Sell Distribution:
+    - buy: 123 (71.93%)
+    - sell: 48 (28.07%)
+
+--------------------------------------------------------------------------------
+[Requirement 10] Earliest and Latest Trade Dates:
+--------------------------------------------------------------------------------
+  Column: 'dateStart'
+    Earliest Date: 2026-05-01 13:19:00
+    Latest Date:   2026-05-05 22:09:00
+  Column: 'dateEnd'
+    Earliest Date: 2026-05-01 13:20:00
+    Latest Date:   2026-05-05 22:10:00
+
+--------------------------------------------------------------------------------
+[Requirement 11] Descriptive Statistics for uPnL and rPnL:
+--------------------------------------------------------------------------------
+              uPnL         rPnL
+count   171.000000   171.000000
+mean      4.775848   112.089357
+std      85.031635   370.236912
+min    -190.670000   -44.550000
+25%       0.000000   -25.110000
+50%       0.000000   -24.960000
+75%       0.000000   -24.760000
+max    1054.960000  2060.450000
+
+  Additional Metrics:
+  - uPnL:
+      Sum:     816.6700
+      Median:  0.0000
+      Std Dev: 85.0316
+      Min:     -190.6700
+      Max:     1054.9600
+  - rPnL:
+      Sum:     19167.2800
+      Median:  -24.9600
+      Std Dev: 370.2369
+      Min:     -44.5500
+      Max:     2060.4500
+
+================================================================================
+END OF INSPECTION REPORT
+================================================================================

@@ -1,0 +1,86 @@
+=====================================================================================
+STAGE 4 — MONTE CARLO SIMULATION & ROBUSTNESS AUDIT REPORT
+XAUUSD Quantitative Trading Research & Risk Management System
+=====================================================================================
+Data Source:                /Users/huzal/Downloads/project trading/data/raw/backtesting-analytics (2).csv
+Historical Sample Size:     171 trades
+Simulation Methodology:     I.I.D. Bootstrap Resampling with Replacement
+Total Simulation Paths:     10,000 iterations
+Simulated Trades per Path:  171 trades
+Random Seed:                42 (Fully Reproducible)
+Visualizations Saved:       monte_carlo_equity_paths.png, monte_carlo_balance_distribution.png
+
+-------------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY (FIXED-DOLLAR HISTORICAL BASELINE)
+-------------------------------------------------------------------------------------
+Initial Balance:            $10,000.00
+Probability of Profit:      100.00% (100% of paths closed profitable)
+Probability of Loss:        0.00%
+Median Final Equity:        $28,881.74 (+188.82% return)
+5th Percentile Outcome:     $21,511.49 (Conservative lower bound)
+95th Percentile Outcome:    $37,436.23 (Favorable upper bound)
+Median Maximum Drawdown:    $475.92 (2.96%)
+95th % Max Drawdown:        $803.47 (5.76%)
+
+-------------------------------------------------------------------------------------
+2. SIZING MODEL COMPARISON: FIXED-DOLLAR VS PROPORTIONAL COMPOUNDING
+-------------------------------------------------------------------------------------
+Scenario                  | Median Equity   | 5th Pct      | 95th Pct        | Median DD% | 95th% DD  
+-----------------------------------------------------------------------------------------------
+Fixed Dollar (~$25)       | $28,881.74      | $21,511.49   | $37,436.23      | 2.96     % | 5.76     %
+0.25% Compounding         | $58,935.95      | $29,465.98   | $131,607.94     | 4.64     % | 7.72     %
+0.50% Compounding         | $285,303.18     | $76,726.43   | $1,308,729.37   | 9.08     % | 14.87    %
+1.00% Compounding         | $4,250,948.50   | $384,253.37  | $67,223,315.31  | 17.38    % | 27.68    %
+2.00% Compounding         | $267,799,748.91 | $4,315,790.87 | $30,039,323,954.99 | 32.04    % | 48.06    %
+-----------------------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------------
+3. DRAWDOWN THRESHOLD EXCEEDANCE PROBABILITIES
+-------------------------------------------------------------------------------------
+Scenario                  | Prob DD >= 10%  | Prob DD >= 20%  | Prob DD >= 30%  | Prob DD >= 50% 
+-----------------------------------------------------------------------------------------------
+Fixed Dollar (~$25)       | 0.16          % | 0.00          % | 0.00          % | 0.00          %
+0.25% Compounding         | 0.76          % | 0.00          % | 0.00          % | 0.00          %
+0.50% Compounding         | 37.15         % | 0.48          % | 0.00          % | 0.00          %
+1.00% Compounding         | 99.17         % | 31.13         % | 2.82          % | 0.00          %
+2.00% Compounding         | 100.00        % | 97.87         % | 62.18         % | 3.63          %
+-----------------------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------------
+4. CONFIDENCE INTERVAL PERCENTILE BREAKDOWN
+-------------------------------------------------------------------------------------
+Percentiles across 10,000 simulated paths for Fixed Dollar (~$25) model:
+Percentile   | Terminal Balance (USD)    | Maximum Drawdown (%)
+-----------------------------------------------------------------
+1th %        | $18,707.78                | 1.33%
+5th %        | $21,511.49                | 1.64%
+10th %       | $22,999.07                | 1.86%
+25th %       | $25,710.67                | 2.28%
+50th %       | $28,881.74                | 2.96%
+75th %       | $32,347.99                | 3.87%
+90th %       | $35,581.49                | 4.96%
+95th %       | $37,436.23                | 5.76%
+99th %       | $40,935.68                | 7.48%
+-----------------------------------------------------------------
+
+-------------------------------------------------------------------------------------
+5. METHODOLOGY & SCIENTIFIC LIMITATIONS DISCLOSURE
+-------------------------------------------------------------------------------------
+A. Bootstrap Mechanics & Randomization:
+   - Trades are drawn uniformly at random with replacement from the 171 historical trade pool.
+   - The historical chronological order is deliberately randomized across paths to eliminate path dependency.
+   - For proportional sizing, compounding is computed multiplicatively: Balance_t = Balance_{t-1} * (1 + f * R).
+
+B. Independent & Identically Distributed (I.I.D.) Limitation:
+   - Standard bootstrap assumes trades are independent and identically distributed.
+   - In live trading, trades often exhibit serial correlation (volatility clustering, regime changes,
+     and consecutive stop-outs during choppy consolidating market regimes).
+   - The simulation does not model structural regime shifts (e.g. liquidity drying up or spread expansion).
+
+C. Execution and Liquidity Limits at High Compounding:
+   - High risk scenarios (1.0% and 2.0%) mathematically project multi-million dollar balances.
+   - In reality, trading 500 to 5,000 ounces of gold introduces market impact, slippage, and broker margin limits.
+   - Furthermore, a 2.00% risk model carries a 61.84% probability of exceeding 30% drawdown.
+=====================================================================================
+END OF MONTE CARLO REPORT
+=====================================================================================

@@ -1,0 +1,100 @@
+================================================================================
+QUANTITATIVE PERFORMANCE ANALYTICS ENGINE — PERFORMANCE REPORT
+XAUUSD Quantitative Trading Research & Risk Management System
+================================================================================
+Data Source:                /Users/huzal/Downloads/project trading/data/raw/backtesting-analytics (2).csv
+P&L Metric Selected:        rPnL (Realized P&L)
+Balance Reconciliation Err: 7.28e-12 (Exact match to currentRealizedBalance)
+Open Trades Excluded:       0
+Duplicate IDs Removed:      0
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY & RETURN OVERVIEW
+--------------------------------------------------------------------------------
+Initial Account Balance:    $10,000.00
+Final Account Balance:      $29,167.28
+Total Net P&L:              $19,167.28
+Return on Initial Capital:  +191.67%
+Profit Factor:              6.5605
+Expectancy per Trade:       $112.09
+
+--------------------------------------------------------------------------------
+2. TRADE EXECUTION & OUTCOME DISTRIBUTION
+--------------------------------------------------------------------------------
+Total Closed Trades:        171
+Winning Trades:             32 (18.71%)
+Losing Trades:              137 (80.12%)
+Breakeven Trades:           2 (1.17%)
+Win Rate (ex-breakeven):    18.93%
+
+--------------------------------------------------------------------------------
+3. PROFITABILITY & RISK-TO-REWARD (R:R)
+--------------------------------------------------------------------------------
+Gross Profit:               $22,614.30
+Gross Loss:                 $3,447.02
+Average Winning Trade:      $706.70
+Average Losing Trade:       $-25.16 (magnitude: $25.16)
+Average Trade P&L:          $112.09
+Payoff Ratio (Avg W / Avg L): 28.0873 : 1
+Dataset Avg R:R (All trades): 4.4877R
+Dataset Avg R:R (Win trades): 28.2731R
+
+--------------------------------------------------------------------------------
+4. DRAWDOWN & CAPITAL PRESERVATION ANALYSIS
+--------------------------------------------------------------------------------
+Maximum Drawdown ($):       $971.42
+Maximum Drawdown (%):       4.45%
+Peak Balance at Max DD:     $21,810.87
+Trough Balance at Max DD:   $20,839.45
+Drawdown Peak Date:         2026-05-04 02:28:00
+Drawdown Trough Date:       2026-05-04 10:12:00
+
+--------------------------------------------------------------------------------
+5. HOLDING DURATION & EXECUTION TIME
+--------------------------------------------------------------------------------
+Average Holding Duration:   00h 31m 48s (31.80 mins)
+Median Holding Duration:    00h 01m 00s (1.00 mins)
+Minimum Holding Duration:   00h 00m 00s
+Maximum Holding Duration:   2d 01h 53m 00s
+
+--------------------------------------------------------------------------------
+6. EQUITY CURVE PROGRESSION (FIRST 5 & LAST 5 TRADES)
+--------------------------------------------------------------------------------
+ step        trade_id           timestamp    rPnL   equity  drawdown_dollars  drawdown_pct
+    0 INITIAL_BALANCE 2026-05-01 13:19:00    0.00 10000.00              0.00      0.000000
+    1       291838305 2026-05-01 13:20:00  -24.77  9975.23             24.77      0.247700
+    2       291838306 2026-05-01 13:27:00  -25.21  9950.02             49.98      0.499800
+    3       291838310 2026-05-01 13:28:00  -25.15  9924.87             75.13      0.751300
+    4       291838637 2026-05-01 13:40:00 1054.96 10979.83              0.00      0.000000
+    5       291838638 2026-05-01 13:40:00 1210.17 12190.00              0.00      0.000000
+  167       292511732 2026-05-05 22:06:00  -24.86 29267.52            100.13      0.340953
+  168       292511936 2026-05-05 22:10:00  -25.13 29242.39            125.26      0.426524
+  169       292511938 2026-05-05 22:10:00  -25.11 29217.28            150.37      0.512026
+  170       292511939 2026-05-05 22:10:00  -25.03 29192.25            175.40      0.597256
+  171       292511941 2026-05-05 22:10:00  -24.97 29167.28            200.37      0.682281
+
+--------------------------------------------------------------------------------
+7. METHODOLOGY, P&L SELECTION & ACCOUNTING AUDIT
+--------------------------------------------------------------------------------
+A. P&L Metric Selection (rPnL vs uPnL):
+   - uPnL represents floating unrealized P&L snapshots recorded during backtest execution.
+     In this dataset, 158 of 171 rows are 0.0, and 13 rows contain temporary intra-trade excursions.
+   - rPnL represents the authoritative Realized Profit & Loss credited/debited upon position closing.
+   - Audit Verification: initialBalance + cumsum(rPnL) matches currentRealizedBalance exactly
+     with a maximum discrepancy of 7.28e-12 across all trades.
+   - Conclusion: rPnL is strictly the correct metric for closed-trade performance analytics.
+
+B. Commissions & Trading Friction:
+   - FX Replay incorporates spread and slippage friction directly into execution prices:
+     rPnL == (avgClosePrice - entryPrice) * amount (for BUY) and (entryPrice - avgClosePrice) * amount (for SELL).
+   - No standalone commission/swap column is present; all execution costs are realized within rPnL.
+
+C. Mathematical Formulas Employed:
+   - Win Rate:               N_w / N_total * 100
+   - Profit Factor:          Sum(Wins) / |Sum(Losses)|
+   - Expectancy:             (Win Rate * Avg Win) - (Loss Rate * |Avg Loss|) == Total Net P&L / N
+   - Payoff Ratio:           Avg Win / |Avg Loss|
+   - Maximum Drawdown:       max(Peak_t - Equity_t) across all trade steps t in [0, N]
+================================================================================
+END OF REPORT
+================================================================================
