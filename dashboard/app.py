@@ -2,9 +2,17 @@
 XAUUSD Trading Performance Dashboard
 File: dashboard/app.py
 
-Minimalist institutional finance dashboard for quantitative trading performance analysis.
-Aesthetic: Brighter midnight navy (#0F172A), slate blue (#1E293B, #182234), champagne gold (#D4AF37),
-emerald green (#10B981) for gains/BUY, and ruby red (#EF4444) for losses/SELL.
+Premium institutional financial analytics dashboard for quantitative trading performance analysis.
+Design Direction: Midnight Black & Gold.
+Palette:
+  - Main background: Deep Black (#090B10)
+  - Secondary panels/cards: Charcoal (#171C25)
+  - Main typography: Clean White (#F8FAFC)
+  - Secondary typography: Muted Silver/Grey (#A8B0BD)
+  - Primary accent: Premium Gold (#D9B65D)
+  - Positive performance: Teal/Emerald (#2DD4BF)
+  - Negative performance: Soft Red (#F87171)
+  - Secondary accent: Blue (#60A5FA)
 """
 
 from __future__ import annotations
@@ -37,26 +45,32 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Custom Institutional CSS with Brighter Theme & High Contrast
+# Custom Institutional CSS: Midnight Black & Gold
 st.markdown(
     r"""
     <style>
-    /* Global Background & Font */
+    /* Global Background & Root Typography */
     .stApp {
-        background-color: #0F172A;
-        color: #E2E8F0;
+        background-color: #090B10;
+        color: #F8FAFC;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
     
     /* Sidebar Styling */
     [data-testid="stSidebar"] {
-        background-color: #0A1120 !important;
-        border-right: 1px solid #334155 !important;
+        background-color: #0B0E14 !important;
+        border-right: 1px solid #1E2532 !important;
     }
     
     [data-testid="stSidebar"] .stRadio label {
-        color: #E2E8F0 !important;
+        color: #F8FAFC !important;
         font-weight: 500 !important;
+        font-size: 0.92rem !important;
+    }
+
+    [data-testid="stSidebar"] .stRadio div[role="radiogroup"] > label[data-checked="true"] {
+        color: #D9B65D !important;
+        font-weight: 700 !important;
     }
     
     /* Header Typography */
@@ -64,15 +78,15 @@ st.markdown(
         font-size: 2.3rem;
         font-weight: 800;
         letter-spacing: -0.025em;
-        color: #FFFFFF;
+        color: #F8FAFC;
         margin-bottom: 0.25rem;
     }
     .brand-gold {
-        color: #D4AF37;
+        color: #D9B65D;
     }
     .brand-subtitle {
         font-size: 1.0rem;
-        color: #94A3B8;
+        color: #A8B0BD;
         margin-bottom: 1.6rem;
         font-weight: 500;
         line-height: 1.5;
@@ -80,16 +94,16 @@ st.markdown(
     
     /* Institutional Metric Cards */
     .card-container {
-        background: linear-gradient(145deg, #182234 0%, #1E293B 100%);
-        border: 1px solid #334155;
+        background: #171C25;
+        border: 1px solid #232A36;
         border-radius: 8px;
         padding: 1.25rem 1.4rem;
         margin-bottom: 1.1rem;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
         transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .card-container:hover {
-        border-color: #475569;
+        border-color: #343E50;
         transform: translateY(-1px);
     }
     
@@ -98,67 +112,82 @@ st.markdown(
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #94A3B8;
+        color: #A8B0BD;
         margin-bottom: 0.45rem;
     }
     .card-value {
         font-size: 2.1rem;
         font-weight: 800;
-        color: #FFFFFF;
+        color: #F8FAFC;
         letter-spacing: -0.02em;
         line-height: 1.2;
     }
     .card-value-gold {
         font-size: 2.1rem;
         font-weight: 800;
-        color: #D4AF37;
+        color: #D9B65D;
         letter-spacing: -0.02em;
         line-height: 1.2;
     }
-    .card-value-green {
+    .card-value-teal {
         font-size: 2.1rem;
         font-weight: 800;
-        color: #10B981;
+        color: #2DD4BF;
         letter-spacing: -0.02em;
         line-height: 1.2;
     }
     .card-value-red {
         font-size: 2.1rem;
         font-weight: 800;
-        color: #EF4444;
+        color: #F87171;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+    }
+    .card-value-blue {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: #60A5FA;
         letter-spacing: -0.02em;
         line-height: 1.2;
     }
     
     .card-subtext {
         font-size: 0.86rem;
-        color: #CBD5E1;
+        color: #A8B0BD;
         margin-top: 0.45rem;
         font-weight: 500;
     }
     .card-subtext-positive {
-        color: #10B981 !important;
+        color: #2DD4BF !important;
         font-weight: 600;
     }
     .card-subtext-negative {
-        color: #EF4444 !important;
+        color: #F87171 !important;
+        font-weight: 600;
+    }
+    .card-subtext-blue {
+        color: #60A5FA !important;
+        font-weight: 600;
+    }
+    .card-subtext-gold {
+        color: #D9B65D !important;
         font-weight: 600;
     }
     
     /* Institutional Context Callout Banner */
     .context-banner {
-        background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(24, 34, 52, 0.95) 100%);
-        border: 1px solid #334155;
-        border-left: 4px solid #D4AF37;
+        background: linear-gradient(135deg, #171C25 0%, #12161E 100%);
+        border: 1px solid #232A36;
+        border-left: 4px solid #D9B65D;
         border-radius: 8px;
         padding: 1.3rem 1.6rem;
         margin-bottom: 1.8rem;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     }
     .context-banner-title {
         font-size: 1.05rem;
         font-weight: 700;
-        color: #FFFFFF;
+        color: #F8FAFC;
         margin-bottom: 0.6rem;
         display: flex;
         align-items: center;
@@ -166,32 +195,81 @@ st.markdown(
     }
     .context-banner-body {
         font-size: 0.92rem;
-        color: #CBD5E1;
+        color: #A8B0BD;
         line-height: 1.65;
     }
     
     /* Tables & DataFrames */
-    .stDataFrame, div[data-testid="stTable"] {
-        border: 1px solid #334155 !important;
+    .stDataFrame {
+        border: 1px solid #232A36 !important;
         border-radius: 8px !important;
-        background-color: #182234 !important;
+        background-color: #171C25 !important;
+    }
+    
+    div[data-testid="stTable"] table {
+        background-color: #171C25 !important;
+        color: #F8FAFC !important;
+        border-collapse: collapse !important;
+        width: 100% !important;
+        border: 1px solid #232A36 !important;
+        border-radius: 8px !important;
+    }
+    div[data-testid="stTable"] th {
+        background-color: #131720 !important;
+        color: #D9B65D !important;
+        font-weight: 700 !important;
+        border-bottom: 1px solid #283141 !important;
+        padding: 11px 16px !important;
+        font-size: 0.85rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.04em !important;
+    }
+    div[data-testid="stTable"] td {
+        border-bottom: 1px solid #1E2532 !important;
+        color: #F8FAFC !important;
+        padding: 10px 16px !important;
+        font-size: 0.88rem !important;
     }
     
     /* Input Fields & Select Boxes */
     div[data-baseweb="select"] > div {
-        background-color: #182234 !important;
-        border-color: #334155 !important;
-        color: #FFFFFF !important;
+        background-color: #171C25 !important;
+        border-color: #283141 !important;
+        color: #F8FAFC !important;
+        border-radius: 6px !important;
     }
     div[data-baseweb="input"] > div {
-        background-color: #182234 !important;
-        border-color: #334155 !important;
-        color: #FFFFFF !important;
+        background-color: #171C25 !important;
+        border-color: #283141 !important;
+        color: #F8FAFC !important;
+        border-radius: 6px !important;
+    }
+    div[data-baseweb="input"] input {
+        color: #F8FAFC !important;
+    }
+    input::placeholder {
+        color: #64748B !important;
+    }
+
+    /* Buttons & Download Controls */
+    div.stButton > button, div.stDownloadButton > button {
+        background-color: #171C25 !important;
+        color: #F8FAFC !important;
+        border: 1px solid #283141 !important;
+        border-radius: 6px !important;
+        font-weight: 600 !important;
+        padding: 0.5rem 1.1rem !important;
+        transition: all 0.15s ease !important;
+    }
+    div.stButton > button:hover, div.stDownloadButton > button:hover {
+        border-color: #D9B65D !important;
+        color: #D9B65D !important;
+        box-shadow: 0 2px 10px rgba(217, 182, 93, 0.15) !important;
     }
     
     /* Dividers */
     hr {
-        border-color: #334155 !important;
+        border-color: #232A36 !important;
         margin-top: 1.8rem !important;
         margin-bottom: 1.8rem !important;
     }
@@ -200,7 +278,7 @@ st.markdown(
     .section-title {
         font-size: 1.35rem;
         font-weight: 700;
-        color: #FFFFFF;
+        color: #F8FAFC;
         margin-top: 1.2rem;
         margin-bottom: 0.8rem;
     }
@@ -242,36 +320,44 @@ except Exception as e:
 
 
 # -----------------------------------------------------------------------------
-# Plotly Institutional Theme Helper
+# Plotly Institutional Theme Helper (Midnight Black & Gold)
 # -----------------------------------------------------------------------------
 def apply_institutional_layout(fig: go.Figure, height: int = 420) -> go.Figure:
-    """Apply consistent brighter slate-blue, charcoal and gold minimalist aesthetic to Plotly figures."""
+    """Apply consistent midnight black, charcoal and gold minimalist aesthetic to Plotly figures."""
     fig.update_layout(
         height=height,
-        paper_bgcolor="#182234",
-        plot_bgcolor="#182234",
-        font=dict(family="-apple-system, sans-serif", color="#CBD5E1", size=11),
+        paper_bgcolor="#171C25",
+        plot_bgcolor="#171C25",
+        font=dict(
+            family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+            color="#A8B0BD",
+            size=11,
+        ),
         margin=dict(l=35, r=35, t=45, b=35),
         xaxis=dict(
             showgrid=True,
-            gridcolor="#24334A",
-            linecolor="#334155",
+            gridcolor="#202734",
+            linecolor="#283141",
             zeroline=False,
-            color="#CBD5E1",
-            tickfont=dict(size=10, color="#94A3B8"),
+            color="#A8B0BD",
+            tickfont=dict(size=10, color="#A8B0BD"),
         ),
         yaxis=dict(
             showgrid=True,
-            gridcolor="#24334A",
-            linecolor="#334155",
+            gridcolor="#202734",
+            linecolor="#283141",
             zeroline=False,
-            color="#CBD5E1",
-            tickfont=dict(size=10, color="#94A3B8"),
+            color="#A8B0BD",
+            tickfont=dict(size=10, color="#A8B0BD"),
         ),
         hoverlabel=dict(
-            bgcolor="#0F172A",
-            bordercolor="#D4AF37",
-            font=dict(color="#FFFFFF", family="-apple-system, sans-serif", size=12),
+            bgcolor="#090B10",
+            bordercolor="#D9B65D",
+            font=dict(
+                color="#F8FAFC",
+                family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                size=12,
+            ),
         ),
         legend=dict(
             orientation="h",
@@ -279,7 +365,7 @@ def apply_institutional_layout(fig: go.Figure, height: int = 420) -> go.Figure:
             y=1.02,
             xanchor="right",
             x=1,
-            font=dict(color="#E2E8F0", size=11),
+            font=dict(color="#A8B0BD", size=11),
         ),
     )
     return fig
@@ -290,10 +376,10 @@ def apply_institutional_layout(fig: go.Figure, height: int = 420) -> go.Figure:
 # -----------------------------------------------------------------------------
 st.sidebar.markdown(
     """
-    <div style="padding: 0.6rem 0 1.2rem 0; border-bottom: 1px solid #334155; margin-bottom: 1.2rem;">
-        <span style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;">PORTFOLIO</span>
-        <span style="font-size: 1.25rem; font-weight: 800; color: #D4AF37; letter-spacing: -0.02em;">ANALYTICS</span>
-        <div style="font-size: 0.82rem; color: #94A3B8; margin-top: 3px; font-weight: 500;">Spot Gold Quantitative Audit</div>
+    <div style="padding: 0.6rem 0 1.2rem 0; border-bottom: 1px solid #1E2532; margin-bottom: 1.2rem;">
+        <span style="font-size: 1.25rem; font-weight: 800; color: #F8FAFC; letter-spacing: -0.02em;">PORTFOLIO</span>
+        <span style="font-size: 1.25rem; font-weight: 800; color: #D9B65D; letter-spacing: -0.02em;">ANALYTICS</span>
+        <div style="font-size: 0.82rem; color: #A8B0BD; margin-top: 3px; font-weight: 500;">Spot Gold Quantitative Audit</div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -307,13 +393,13 @@ page = st.sidebar.radio(
 
 st.sidebar.markdown(
     """
-    <div style="margin-top: 2rem; padding: 1rem; background-color: #182234; border: 1px solid #334155; border-radius: 6px; font-size: 0.82rem; color: #CBD5E1; line-height: 1.6;">
-        <div style="font-weight: 700; color: #FFFFFF; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem;">Audit Specifications</div>
-        <b style="color: #94A3B8;">Instrument:</b> XAUUSD (Gold)<br/>
-        <b style="color: #94A3B8;">Dataset:</b> 171 Verified Trades<br/>
-        <b style="color: #94A3B8;">Platform:</b> FX Replay Engine<br/>
-        <b style="color: #94A3B8;">Inception Capital:</b> $10,000.00<br/>
-        <b style="color: #94A3B8;">Terminal Capital:</b> $29,167.28
+    <div style="margin-top: 2rem; padding: 1.1rem; background-color: #171C25; border: 1px solid #232A36; border-radius: 8px; font-size: 0.82rem; color: #A8B0BD; line-height: 1.65; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);">
+        <div style="font-weight: 700; color: #F8FAFC; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem;">Audit Specifications</div>
+        <b style="color: #60A5FA;">Instrument:</b> XAUUSD (Gold)<br/>
+        <b style="color: #60A5FA;">Dataset:</b> 171 Verified Trades<br/>
+        <b style="color: #60A5FA;">Platform:</b> FX Replay Engine<br/>
+        <b style="color: #60A5FA;">Inception Capital:</b> $10,000.00<br/>
+        <b style="color: #60A5FA;">Terminal Capital:</b> $29,167.28
     </div>
     """,
     unsafe_allow_html=True,
@@ -324,14 +410,14 @@ st.sidebar.markdown(
 # PAGE 1: OVERVIEW
 # =============================================================================
 if page == "Overview":
-    # Subtle page-specific background: refined financial market glow with subtle gold accents
+    # Subtle page-specific background: restrained ambient gold glow with deep black
     st.markdown(
         """
         <style>
         .stApp {
-            background: radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
-                        radial-gradient(circle at 88% 18%, rgba(30, 58, 138, 0.22) 0%, transparent 50%),
-                        linear-gradient(180deg, #0F172A 0%, #111D30 100%) !important;
+            background: radial-gradient(circle at 14% 10%, rgba(217, 182, 93, 0.05) 0%, transparent 45%),
+                        radial-gradient(circle at 86% 20%, rgba(96, 165, 250, 0.04) 0%, transparent 50%),
+                        #090B10 !important;
         }
         </style>
         """,
@@ -349,14 +435,14 @@ if page == "Overview":
                 <span>⚜️</span> Institutional Research Context & Strategy Framework
             </div>
             <div class="context-banner-body">
-                This audit evaluates <b style="color: #FFFFFF;">171 historical trade executions</b> in spot Gold (<b style="color: #D4AF37;">XAUUSD</b>) 
-                recorded via the FX Replay simulation engine. Starting with an initial account capital of <b style="color: #FFFFFF;">$10,000.00</b>, 
-                the system achieved a net profit of <b style="color: #10B981;">+${metrics.total_net_pnl:,.2f}</b> (<b style="color: #10B981;">+{metrics.net_return_pct:.2f}% return</b>), 
-                concluding at a final equity of <b style="color: #FFFFFF;">${metrics.final_balance:,.2f}</b> with a modest maximum drawdown of <b style="color: #FFFFFF;">{metrics.max_drawdown_pct:.2f}%</b>.<br/><br/>
+                This audit evaluates <b style="color: #F8FAFC;">171 historical trade executions</b> in spot Gold (<b style="color: #D9B65D;">XAUUSD</b>) 
+                recorded via the FX Replay simulation engine. Starting with an initial account capital of <b style="color: #F8FAFC;">$10,000.00</b>, 
+                the system achieved a net profit of <b style="color: #2DD4BF;">+${metrics.total_net_pnl:,.2f}</b> (<b style="color: #2DD4BF;">+{metrics.net_return_pct:.2f}% return</b>), 
+                concluding at a final equity of <b style="color: #F8FAFC;">${metrics.final_balance:,.2f}</b> with a modest maximum drawdown of <b style="color: #F8FAFC;">{metrics.max_drawdown_pct:.2f}%</b>.<br/><br/>
                 <b>Asymmetric Breakout Mechanism:</b> The strategy demonstrates classic asymmetric trend-following dynamics. 
-                Despite a modest win rate of <b style="color: #FFFFFF;">{metrics.win_rate_pct:.2f}%</b> (32 wins vs 137 losses), 
-                exceptional profitability is powered by an outsized <b style="color: #D4AF37;">{metrics.payoff_ratio:.2f} : 1 Payoff Ratio</b>—where average winning trades 
-                generate <b style="color: #10B981;">+${metrics.average_winning_trade:,.2f}</b> while average losses are strictly capped at <b style="color: #EF4444;">-${abs(metrics.average_losing_trade):,.2f}</b>. 
+                Despite a modest win rate of <b style="color: #F8FAFC;">{metrics.win_rate_pct:.2f}%</b> (32 wins vs 137 losses), 
+                exceptional profitability is powered by an outsized <b style="color: #D9B65D;">{metrics.payoff_ratio:.2f} : 1 Payoff Ratio</b>—where average winning trades 
+                generate <b style="color: #2DD4BF;">+${metrics.average_winning_trade:,.2f}</b> while average losses are strictly capped at <b style="color: #F87171;">-${abs(metrics.average_losing_trade):,.2f}</b>. 
                 All performance metrics are directly derived from verified trade logs with zero fabrication.
             </div>
         </div>
@@ -408,7 +494,7 @@ if page == "Overview":
             f"""
             <div class="card-container">
                 <div class="card-label">Profit Factor</div>
-                <div class="card-value">{metrics.profit_factor:.2f}</div>
+                <div class="card-value-gold">{metrics.profit_factor:.2f}</div>
                 <div class="card-subtext card-subtext-positive">Payoff Ratio: {metrics.payoff_ratio:.2f} : 1</div>
             </div>
             """,
@@ -428,7 +514,7 @@ if page == "Overview":
             y=eq_df["peak_equity"],
             mode="lines",
             name="High Water Mark",
-            line=dict(color="#475569", width=1.5, dash="dash"),
+            line=dict(color="#475569", width=1.4, dash="dash"),
             hoverinfo="skip",
         )
     )
@@ -440,9 +526,9 @@ if page == "Overview":
             y=eq_df["equity"],
             mode="lines",
             name="Portfolio Realized Balance",
-            line=dict(color="#D4AF37", width=2.8),
+            line=dict(color="#D9B65D", width=2.6),
             fill="tozeroy",
-            fillcolor="rgba(212, 175, 55, 0.08)",
+            fillcolor="rgba(217, 182, 93, 0.07)",
             hovertemplate="<b>Trade #%{x}</b><br>Equity: $%{y:,.2f}<extra></extra>",
         )
     )
@@ -451,7 +537,7 @@ if page == "Overview":
     fig_eq.update_layout(
         title=dict(
             text="Cumulative Portfolio Realized Equity Progression (USD)",
-            font=dict(color="#FFFFFF", size=14, family="-apple-system, sans-serif"),
+            font=dict(color="#F8FAFC", size=14, family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
             x=0.01,
             y=0.96,
         ),
@@ -463,12 +549,12 @@ if page == "Overview":
     # Strategy Highlights Summary
     st.markdown(
         f"""
-        <div style="background-color: #182234; border: 1px solid #334155; border-radius: 8px; padding: 1.2rem 1.5rem; font-size: 0.90rem; color: #CBD5E1; line-height: 1.65;">
-            <b style="color: #FFFFFF; font-size: 0.95rem;">Key Strategy Takeaways:</b>
+        <div style="background-color: #171C25; border: 1px solid #232A36; border-radius: 8px; padding: 1.2rem 1.5rem; font-size: 0.90rem; color: #A8B0BD; line-height: 1.65; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);">
+            <b style="color: #F8FAFC; font-size: 0.95rem;">Key Strategy Takeaways:</b>
             <ul style="margin-top: 0.5rem; margin-bottom: 0; padding-left: 1.2rem;">
-                <li><b>Asymmetric Trend Capture:</b> The system trades a disciplined volatility breakout methodology on XAUUSD, where a single winning trade (averaging <b style="color: #10B981;">+${metrics.average_winning_trade:,.2f}</b>) covers more than 28 consecutive full stop-loss exits.</li>
-                <li><b>Drawdown Containment:</b> Despite enduring a maximum consecutive losing sequence of 35 trades, the strict position sizing protected equity, capping peak-to-trough drawdown at <b style="color: #D4AF37;">{metrics.max_drawdown_pct:.2f}%</b> (${metrics.max_drawdown_dollars:,.2f}).</li>
-                <li><b>Verified Expectancy:</b> Each trade yields an average mathematical expectancy of <b style="color: #10B981;">+${metrics.expectancy_per_trade:,.2f}</b>, generating steady compounding over the sample.</li>
+                <li><b>Asymmetric Trend Capture:</b> The system trades a disciplined volatility breakout methodology on XAUUSD, where a single winning trade (averaging <b style="color: #2DD4BF;">+${metrics.average_winning_trade:,.2f}</b>) covers more than 28 consecutive full stop-loss exits.</li>
+                <li><b>Drawdown Containment:</b> Despite enduring a maximum consecutive losing sequence of 35 trades, the strict position sizing protected equity, capping peak-to-trough drawdown at <b style="color: #D9B65D;">{metrics.max_drawdown_pct:.2f}%</b> (${metrics.max_drawdown_dollars:,.2f}).</li>
+                <li><b>Verified Expectancy:</b> Each trade yields an average mathematical expectancy of <b style="color: #2DD4BF;">+${metrics.expectancy_per_trade:,.2f}</b>, generating steady compounding over the sample.</li>
             </ul>
         </div>
         """,
@@ -480,14 +566,14 @@ if page == "Overview":
 # PAGE 2: PERFORMANCE
 # =============================================================================
 elif page == "Performance":
-    # Subtle page-specific background: elegant financial data glow with green and red accents
+    # Subtle page-specific background: restrained teal and red ambient hints on deep black
     st.markdown(
         """
         <style>
         .stApp {
-            background: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 42%),
-                        radial-gradient(circle at 85% 25%, rgba(239, 68, 68, 0.08) 0%, transparent 45%),
-                        linear-gradient(180deg, #0F172A 0%, #101B2E 100%) !important;
+            background: radial-gradient(circle at 16% 14%, rgba(45, 212, 191, 0.04) 0%, transparent 45%),
+                        radial-gradient(circle at 84% 22%, rgba(248, 113, 113, 0.04) 0%, transparent 45%),
+                        #090B10 !important;
         }
         </style>
         """,
@@ -504,7 +590,7 @@ elif page == "Performance":
             f"""
             <div class="card-container">
                 <div class="card-label">Gross Profit</div>
-                <div class="card-value-green">+${metrics.gross_profit:,.2f}</div>
+                <div class="card-value-teal">+${metrics.gross_profit:,.2f}</div>
                 <div class="card-subtext">{metrics.winning_trades} Profitable Exits (Avg +${metrics.average_winning_trade:,.2f})</div>
             </div>
             """,
@@ -548,16 +634,16 @@ elif page == "Performance":
     col_chart1, col_chart2 = st.columns([1, 1.45])
 
     with col_chart1:
-        # Donut Chart with Emerald, Ruby and Slate
+        # Donut Chart with Teal, Soft Red and Muted Slate
         fig_donut = go.Figure()
         fig_donut.add_trace(
             go.Pie(
                 labels=["Winning Trades (Wins)", "Losing Trades (Losses)", "Breakeven Trades"],
                 values=[metrics.winning_trades, metrics.losing_trades, metrics.breakeven_trades],
-                hole=0.64,
+                hole=0.65,
                 marker=dict(
-                    colors=["#10B981", "#EF4444", "#64748B"],
-                    line=dict(color="#182234", width=2),
+                    colors=["#2DD4BF", "#F87171", "#64748B"],
+                    line=dict(color="#171C25", width=2),
                 ),
                 textinfo="label+percent",
                 textposition="outside",
@@ -569,7 +655,7 @@ elif page == "Performance":
         fig_donut.update_layout(
             title=dict(
                 text="Trade Outcome Distribution (171 Trades)",
-                font=dict(color="#FFFFFF", size=13),
+                font=dict(color="#F8FAFC", size=13),
                 x=0.01,
                 y=0.96,
             )
@@ -588,7 +674,7 @@ elif page == "Performance":
                 x=pnl_neg,
                 name="Losing Trades (< $0)",
                 nbinsx=35,
-                marker=dict(color="#EF4444", line=dict(color="#B91C1C", width=0.5)),
+                marker=dict(color="#F87171", line=dict(color="#EF4444", width=0.5)),
                 opacity=0.9,
                 hovertemplate="Loss Range: $%{x:,.1f}<br>Trades: %{y}<extra></extra>",
             )
@@ -598,7 +684,7 @@ elif page == "Performance":
                 x=pnl_pos,
                 name="Winning Trades (> $0)",
                 nbinsx=35,
-                marker=dict(color="#10B981", line=dict(color="#047857", width=0.5)),
+                marker=dict(color="#2DD4BF", line=dict(color="#14B8A6", width=0.5)),
                 opacity=0.9,
                 hovertemplate="Win Range: $%{x:,.1f}<br>Trades: %{y}<extra></extra>",
             )
@@ -615,13 +701,13 @@ elif page == "Performance":
                 )
             )
 
-        fig_hist.add_vline(x=0, line_dash="dash", line_color="#D4AF37", line_width=1.5)
+        fig_hist.add_vline(x=0, line_dash="dash", line_color="#D9B65D", line_width=1.5)
         fig_hist = apply_institutional_layout(fig_hist, height=380)
         fig_hist.update_layout(
             barmode="overlay",
             title=dict(
                 text="Realized P&L Distribution: Winners vs Losers (USD)",
-                font=dict(color="#FFFFFF", size=13),
+                font=dict(color="#F8FAFC", size=13),
                 x=0.01,
                 y=0.96,
             ),
@@ -651,16 +737,16 @@ elif page == "Performance":
 # PAGE 3: TRADE HISTORY
 # =============================================================================
 elif page == "Trade History":
-    # Subtle page-specific background: subtle trading terminal grid texture
+    # Subtle page-specific background: subtle trading terminal grid texture on deep black
     st.markdown(
         """
         <style>
         .stApp {
             background: 
-                linear-gradient(rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0.94)),
-                repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(51, 65, 85, 0.22) 39px, rgba(51, 65, 85, 0.22) 40px),
-                repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(51, 65, 85, 0.22) 39px, rgba(51, 65, 85, 0.22) 40px),
-                #0F172A !important;
+                linear-gradient(rgba(9, 11, 16, 0.96), rgba(9, 11, 16, 0.96)),
+                repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(35, 43, 56, 0.25) 39px, rgba(35, 43, 56, 0.25) 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(35, 43, 56, 0.25) 39px, rgba(35, 43, 56, 0.25) 40px),
+                #090B10 !important;
         }
         </style>
         """,
@@ -710,18 +796,18 @@ elif page == "Trade History":
     filtered_pnl = filtered_df["rPnL"].sum() if len(filtered_df) > 0 else 0.0
     filtered_buys = len(filtered_df[filtered_df["side"].astype(str).str.lower() == "buy"])
     filtered_sells = len(filtered_df[filtered_df["side"].astype(str).str.lower() == "sell"])
-    pnl_color = "#10B981" if filtered_pnl >= 0 else "#EF4444"
+    pnl_color = "#2DD4BF" if filtered_pnl >= 0 else "#F87171"
 
     st.markdown(
         f"""
         <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.9rem; align-items: center;">
-            <div style="background-color: #182234; border: 1px solid #334155; border-radius: 6px; padding: 0.4rem 0.9rem; font-size: 0.85rem; color: #CBD5E1;">
-                Showing <b style="color: #FFFFFF;">{len(filtered_df)}</b> of <b style="color: #94A3B8;">{len(raw_df)}</b> trades
+            <div style="background-color: #171C25; border: 1px solid #232A36; border-radius: 6px; padding: 0.45rem 0.95rem; font-size: 0.85rem; color: #A8B0BD; box-shadow: 0 2px 8px rgba(0,0,0,0.25);">
+                Showing <b style="color: #F8FAFC;">{len(filtered_df)}</b> of <b style="color: #A8B0BD;">{len(raw_df)}</b> trades
             </div>
-            <div style="background-color: #182234; border: 1px solid #334155; border-radius: 6px; padding: 0.4rem 0.9rem; font-size: 0.85rem; color: #CBD5E1;">
-                Longs: <b style="color: #10B981;">{filtered_buys}</b> &nbsp;|&nbsp; Shorts: <b style="color: #EF4444;">{filtered_sells}</b>
+            <div style="background-color: #171C25; border: 1px solid #232A36; border-radius: 6px; padding: 0.45rem 0.95rem; font-size: 0.85rem; color: #A8B0BD; box-shadow: 0 2px 8px rgba(0,0,0,0.25);">
+                Longs: <b style="color: #2DD4BF;">{filtered_buys}</b> &nbsp;|&nbsp; Shorts: <b style="color: #F87171;">{filtered_sells}</b>
             </div>
-            <div style="background-color: #182234; border: 1px solid #334155; border-radius: 6px; padding: 0.4rem 0.9rem; font-size: 0.85rem; color: #CBD5E1;">
+            <div style="background-color: #171C25; border: 1px solid #232A36; border-radius: 6px; padding: 0.45rem 0.95rem; font-size: 0.85rem; color: #A8B0BD; box-shadow: 0 2px 8px rgba(0,0,0,0.25);">
                 Filtered Net P&L: <b style="color: {pnl_color};">{'+' if filtered_pnl >= 0 else ''}${filtered_pnl:,.2f}</b>
             </div>
         </div>
@@ -758,14 +844,14 @@ elif page == "Trade History":
 # PAGE 4: STRATEGY
 # =============================================================================
 elif page == "Strategy":
-    # Subtle page-specific background: sophisticated directional market analysis glow
+    # Subtle page-specific background: sophisticated directional market analysis glow on deep black
     st.markdown(
         """
         <style>
         .stApp {
-            background: radial-gradient(circle at 25% 12%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
-                        radial-gradient(circle at 78% 28%, rgba(212, 175, 55, 0.09) 0%, transparent 48%),
-                        linear-gradient(180deg, #0F172A 0%, #121F36 100%) !important;
+            background: radial-gradient(circle at 25% 12%, rgba(96, 165, 250, 0.04) 0%, transparent 48%),
+                        radial-gradient(circle at 75% 26%, rgba(217, 182, 93, 0.05) 0%, transparent 48%),
+                        #090B10 !important;
         }
         </style>
         """,
@@ -782,7 +868,7 @@ elif page == "Strategy":
             f"""
             <div class="card-container">
                 <div class="card-label">Average Win</div>
-                <div class="card-value-green">+${metrics.average_winning_trade:,.2f}</div>
+                <div class="card-value-teal">+${metrics.average_winning_trade:,.2f}</div>
                 <div class="card-subtext">{metrics.winning_trades} Profitable Breakouts</div>
             </div>
             """,
@@ -845,14 +931,14 @@ elif page == "Strategy":
         st.table(pd.DataFrame(side_table_rows))
 
     with col_side_chart:
-        # Comparison Bar Chart: Long (BUY) in Emerald Green vs Short (SELL) in Ruby Red
+        # Comparison Bar Chart: Long (BUY) in Teal vs Short (SELL) in Soft Red
         fig_side = go.Figure()
         fig_side.add_trace(
             go.Bar(
                 name="BUY (Long)",
                 x=["Profit Factor", "Win Rate (%)", "Expectancy ($ / 10)"],
                 y=[b.profit_factor, b.win_rate_pct, b.expectancy / 10.0],
-                marker_color="#10B981",
+                marker_color="#2DD4BF",
                 text=[f"{b.profit_factor:.2f}", f"{b.win_rate_pct:.1f}%", f"${b.expectancy:.1f}"],
                 textposition="auto",
                 hovertemplate="BUY (Long) %{x}: %{y:.2f}<extra></extra>",
@@ -863,7 +949,7 @@ elif page == "Strategy":
                 name="SELL (Short)",
                 x=["Profit Factor", "Win Rate (%)", "Expectancy ($ / 10)"],
                 y=[s.profit_factor, s.win_rate_pct, s.expectancy / 10.0],
-                marker_color="#EF4444",
+                marker_color="#F87171",
                 text=[f"{s.profit_factor:.2f}", f"{s.win_rate_pct:.1f}%", f"${s.expectancy:.1f}"],
                 textposition="auto",
                 hovertemplate="SELL (Short) %{x}: %{y:.2f}<extra></extra>",
@@ -874,7 +960,7 @@ elif page == "Strategy":
             barmode="group",
             title=dict(
                 text="Long (BUY) vs Short (SELL) Strategic Efficiency",
-                font=dict(color="#FFFFFF", size=13),
+                font=dict(color="#F8FAFC", size=13),
                 x=0.01,
                 y=0.96,
             ),
@@ -885,12 +971,12 @@ elif page == "Strategy":
     # Strategy Quantitative Takeaway
     st.markdown(
         f"""
-        <div style="background-color: #182234; border: 1px solid #334155; border-radius: 8px; padding: 1.3rem 1.6rem; font-size: 0.90rem; color: #CBD5E1; line-height: 1.65;">
-            <b style="color: #FFFFFF; font-size: 0.95rem;">Quantitative Strategy Mechanics: Why It Works With An 18.71% Win Rate</b>
+        <div style="background-color: #171C25; border: 1px solid #232A36; border-radius: 8px; padding: 1.3rem 1.6rem; font-size: 0.90rem; color: #A8B0BD; line-height: 1.65; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);">
+            <b style="color: #F8FAFC; font-size: 0.95rem;">Quantitative Strategy Mechanics: Why It Works With An 18.71% Win Rate</b>
             <ul style="margin-top: 0.5rem; margin-bottom: 0; padding-left: 1.2rem;">
-                <li><b>High-Asymmetry Realization:</b> The strategy does not depend on directional prediction accuracy. With a <b style="color: #D4AF37;">28.09 : 1 Payoff Ratio</b>, a trader only requires a <b>3.44% win rate</b> to achieve mathematical breakeven. An 18.71% win rate therefore delivers extraordinary statistical alpha.</li>
-                <li><b>Short-Side Alpha:</b> Short (SELL) executions demonstrated exceptional efficiency, registering a <b style="color: #EF4444;">10.71 Profit Factor</b> and <b style="color: #FFFFFF;">+$177.07 expectancy per trade</b> (more than double the Long expectancy of +$86.73), exploiting sudden downward momentum contractions in gold.</li>
-                <li><b>Disciplined Stop-Loss Truncation:</b> Across all 137 losing trades, the average loss was rigidly constrained to <b style="color: #EF4444;">-$25.16</b>. Conversely, 32 winning breakouts expanded to an average of <b style="color: #10B981;">+$706.70</b>, driving a total net gain of <b style="color: #10B981;">+${metrics.total_net_pnl:,.2f}</b>.</li>
+                <li><b>High-Asymmetry Realization:</b> The strategy does not depend on directional prediction accuracy. With a <b style="color: #D9B65D;">28.09 : 1 Payoff Ratio</b>, a trader only requires a <b>3.44% win rate</b> to achieve mathematical breakeven. An 18.71% win rate therefore delivers extraordinary statistical alpha.</li>
+                <li><b>Short-Side Alpha:</b> Short (SELL) executions demonstrated exceptional efficiency, registering a <b style="color: #F87171;">10.71 Profit Factor</b> and <b style="color: #F8FAFC;">+$177.07 expectancy per trade</b> (more than double the Long expectancy of +$86.73), exploiting sudden downward momentum contractions in gold.</li>
+                <li><b>Disciplined Stop-Loss Truncation:</b> Across all 137 losing trades, the average loss was rigidly constrained to <b style="color: #F87171;">-$25.16</b>. Conversely, 32 winning breakouts expanded to an average of <b style="color: #2DD4BF;">+$706.70</b>, driving a total net gain of <b style="color: #2DD4BF;">+${metrics.total_net_pnl:,.2f}</b>.</li>
             </ul>
         </div>
         """,

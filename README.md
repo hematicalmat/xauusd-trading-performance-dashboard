@@ -5,7 +5,7 @@
 [![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit%201.51-red.svg)](https://streamlit.io/)
 [![Plotly](https://img.shields.io/badge/Visuals-Plotly%206.3-orange.svg)](https://plotly.com/)
 [![Asset](https://img.shields.io/badge/Asset-XAUUSD%20Spot%20Gold-gold.svg)]()
-[![Design](https://img.shields.io/badge/Theme-Institutional%20Midnight%20Navy%20%26%20Gold-0F172A.svg)]()
+[![Design](https://img.shields.io/badge/Theme-Institutional%20Midnight%20Black%20%26%20Gold-090B10.svg)]()
 
 A production-grade, minimalist quantitative financial analytics platform and research system developed in Python. Engineered to audit, analyze, and visualize systematic trading performance on Spot Gold (**XAUUSD**), demonstrating institutional-grade quantitative finance knowledge, rigorous accounting integrity, and clean software architecture.
 
@@ -32,7 +32,7 @@ Systematic strategies with sub-20% win rates are frequently misunderstood by ret
 1. **Mathematical Accounting Rigor:** Vectorized calculation of closed-trade performance metrics reconciling machine epsilon discrepancies ($7.28 \times 10^{-12}$) between cumulative trade-level P&L and terminal balance progression.
 2. **Asymmetric Payoff Analysis:** In-depth modeling of how an **18.71% win rate** produces a **+191.67% net return** via disciplined stop truncation and high-volatility trend expansion.
 3. **Robust Risk Management:** Analysis of maximum peak-to-trough drawdown (**4.45%** or **$971.42**), recovery factor (**19.73**), and drawdown survival across 35 consecutive losses.
-4. **Institutional UX:** Clean, minimalist financial web dashboard built with Streamlit and Plotly adhering to institutional aesthetic principles (midnight slate navy `#0F172A`, charcoal panels `#182234`, champagne gold `#D4AF37`).
+4. **Institutional UX:** Clean, minimalist financial web dashboard built with Streamlit and Plotly adhering to institutional aesthetic principles (midnight black `#090B10`, charcoal panels `#171C25`, premium gold `#D9B65D`, teal `#2DD4BF`, soft red `#F87171`).
 
 ---
 
